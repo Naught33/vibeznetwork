@@ -1,0 +1,47 @@
+[
+    {
+        "source":"./assets/services/trux_parking.webp",
+        "alt":"image of hauling trucks parked inside a secure compound with installed surveilance system",
+        "description":"This image is used for surveilance system installed for trux system which covers over 60 sites"
+    },
+    {
+        "source":"./assets/services/camera.webp",
+        "alt":"image of an outside 360 degree camera mounted on the edge of a roof corners",
+        "description":"This image is used showing installed 360 and external security cameras in various premises."
+    },
+    {
+        "source":"./assets/services/switches.webp",
+        "alt":"black network switches with cabling complete and configured",
+        "description":"This image is used for network switch configuration with network cables configured"
+    },
+    {
+        "source":"./assets/services/network_cables.webp",
+        "alt":"network switches on a rack with white network cabling",
+        "description":"This image is used for showing network swithc installation on racks and expert cabling for other devices connecting an entire building"
+    },
+    {
+        "source":"./assets/services/cctv.webp",
+        "alt":"external security cctv mounted on the side of a building",
+        "description":"This image is used to show the installation of regular external security cameras"
+    },
+    {
+        "source":"./assets/services/video_wall.webp",
+        "alt":"surveilance monitoring hub with screens configured to view multiple cctv output",
+        "description":"Used to show in-house screens for viewing cctv feed"
+    },
+    {
+        "source":"./assets/services/camera_installation.webp",
+        "alt":"man installing outdoors surveilance camera",
+        "description":"used for showing installation of outdoors cameras for areas such as parks, public areas et cetera."
+    },
+    {
+        "source":"./assets/services/door_camera.webp",
+        "alt":"security camera placed on a door for intruder detection and visitor recognition",
+        "description":"specialized camera installation for intruder detection, visitor recognition et cetera"
+    },
+    {
+        "source":"./assets/services/camera2.webp",
+        "alt":"360 degree indoors camera mounted on ceiling",
+        "description":"used to show installation of indoors camera with 360 degree view, mounting can be don on walls or ceilings"
+    }
+]
