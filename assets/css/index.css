@@ -68,6 +68,7 @@ ul { padding: 0; list-style: none; }
 .hero__body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: clamp(130px, 13vw, 200px); padding-bottom: 48px; }
 .hero__body h1 { max-width: 1010px; }
 .hero__body p { max-width: 760px; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.2; }
+.hero__call { display: none; align-self: flex-start; }
 .hero__bar { position: relative; border-top: 1px solid rgba(255,255,255,.7); }
 .hero__bar .wrap { display: grid; grid-template-columns: 1fr minmax(0, clamp(220px, 21vw, 307px)) minmax(0, clamp(280px, 28vw, 413px)); min-height: clamp(100px, 8.6vw, 138px); max-width: none; padding-inline: 0; }
 .hero__dots { display: flex; align-items: center; gap: 22px; padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
@@ -279,6 +280,8 @@ ul { padding: 0; list-style: none; }
   .hero__body { padding-top: calc(84px + env(safe-area-inset-top)); padding-bottom: 20px; gap: 16px; }
   .hero__body h1 { font-size: clamp(36px, 10vw, 52px); }
   .hero__body p { font-size: clamp(17px, 4.4vw, 20px); }
+  .hero__call { display: inline-flex; }
+  .hero__call svg { width: 18px; height: 18px; }
   .hero__bar { padding-bottom: env(safe-area-inset-bottom); }
   .hero__bar .wrap { grid-template-columns: 1fr 1fr; min-height: 0; padding-inline: 0; }
   .hero__dots { display: none; }
