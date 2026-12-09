@@ -1,8 +1,8 @@
 [
     {
-        "source":"./assets/services/trux_parking.webp",
-        "alt":"image of hauling trucks parked inside a secure compound with installed surveilance system",
-        "description":"This image is used for surveilance system installed for trux system which covers over 60 sites"
+        "source":"./assets/services/new_cctv.webp",
+        "alt":"commercial security camera and CCTV installation on a building",
+        "description":"This image is used to show installed commercial CCTV and security camera systems."
     },
     {
         "source":"./assets/services/camera.webp",
