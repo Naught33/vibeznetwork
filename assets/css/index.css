@@ -241,6 +241,14 @@ ul { padding: 0; list-style: none; }
 /* Fiber splicing two-image collage */
 .fiber-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: start; align-items: start; }
 .fiber-collage img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
+/* Network integration two-image collage (staggered tall shots) */
+.network-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-self: start; }
+.network-collage figure { margin: 0; overflow: hidden; background: var(--ink); aspect-ratio: 3 / 4; }
+.network-collage img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.network-collage figure + figure { margin-top: 40px; }
+@media (max-width: 860px) {
+  .network-collage figure + figure { margin-top: 0; }
+}
 /* Business Wi-Fi image collage: two portraits on top, landscape below */
 .wifi-collage { display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: start; }
 .wifi-top { display: flex; justify-content: center; gap: 12px; width: 100%; }
