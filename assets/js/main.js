@@ -112,15 +112,43 @@
     reveals.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- Quote form ---------- */
+  /* ---------- Quote form (EmailJS) ---------- */
   var COMPANY_EMAIL = "solomon@vibeznetworksolution.com";
+  var COMPANY_PHONE = "+1 678-487-5504";
+  var ENV = window.ENV || {};
+  // EmailJS allows 1 request per second, so space out the two emails.
+  var SEND_GAP_MS = 1200;
+
+  var isSet = function (v) { return typeof v === "string" && v !== "" && v.indexOf("YOUR_") !== 0; };
+  var emailReady = function () {
+    return !!window.emailjs && [
+      ENV.EMAILJS_PUBLIC_KEY,
+      ENV.EMAILJS_SERVICE_ID,
+      ENV.EMAILJS_BUSINESS_TEMPLATE_ID,
+      ENV.EMAILJS_CUSTOMER_TEMPLATE_ID
+    ].every(isSet);
+  };
+  var sendEmail = function (templateId, params) {
+    return window.emailjs.send(ENV.EMAILJS_SERVICE_ID, templateId, params, { publicKey: ENV.EMAILJS_PUBLIC_KEY });
+  };
+
   Array.prototype.forEach.call(document.querySelectorAll("form[data-quote-form]"), function (form) {
     var status = form.querySelector(".form-status");
+    var button = form.querySelector('button[type="submit"]');
+    var buttonLabel = button && button.querySelector("span");
+    var idleLabel = buttonLabel ? buttonLabel.textContent : "";
+    var sending = false;
 
     var setStatus = function (msg, ok) {
       if (!status) return;
       status.textContent = msg;
       status.className = "form-status " + (ok ? "ok" : "fail");
+    };
+
+    var setSending = function (on) {
+      sending = on;
+      if (button) button.disabled = on;
+      if (buttonLabel) buttonLabel.textContent = on ? "Sending\u2026" : idleLabel;
     };
 
     var validate = function () {
@@ -136,30 +164,62 @@
       return good;
     };
 
+    // Fallback if EmailJS is not configured or its script was blocked.
+    var openMailApp = function (data) {
+      var body = Object.keys(data).map(function (k) { return k.replace(/_/g, " ") + ": " + data[k]; }).join("\n");
+      window.location.href = "mailto:" + COMPANY_EMAIL + "?subject=" + encodeURIComponent("Quote request: " + (data.service || "Project")) + "&body=" + encodeURIComponent(body);
+      setStatus("Opening your email app. If nothing happens, email " + COMPANY_EMAIL + " directly.", true);
+    };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.querySelector(".hp input") && form.querySelector(".hp input").value) return; // honeypot
+      if (sending) return;
+      var trap = form.querySelector(".hp input");
+      if (trap && trap.value) return; // honeypot
       if (!validate()) { setStatus("Please complete the highlighted fields.", false); return; }
 
       var data = {};
-      new FormData(form).forEach(function (v, k) { if (k !== "website") data[k] = v; });
-      var endpoint = form.getAttribute("data-endpoint");
+      new FormData(form).forEach(function (v, k) { if (k !== "website") data[k] = v.trim(); });
 
-      if (endpoint) {
-        // Set data-endpoint on the <form> to a Formspree/Getform/Netlify-style URL.
-        fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) {
-            if (!r.ok) throw new Error("bad status");
-            form.reset();
-            setStatus("Thanks. We received your request and will reply shortly.", true);
-          })
-          .catch(function () { setStatus("Something went wrong. Please call +1 678-487-5504 or email " + COMPANY_EMAIL + ".", false); });
-      } else {
-        // No backend configured: open the visitor's email app with the details filled in.
-        var body = Object.keys(data).map(function (k) { return k.replace(/_/g, " ") + ": " + data[k]; }).join("\n");
-        window.location.href = "mailto:" + COMPANY_EMAIL + "?subject=" + encodeURIComponent("Quote request: " + (data.service || "Project")) + "&body=" + encodeURIComponent(body);
-        setStatus("Opening your email app. If nothing happens, email " + COMPANY_EMAIL + " directly.", true);
+      if (!emailReady()) {
+        console.warn("EmailJS is not available. Check assets/js/env.js and the EmailJS script tag.");
+        openMailApp(data);
+        return;
       }
+
+      var params = {
+        full_name: data.full_name,
+        company: data.company || "Not provided",
+        email: data.email,
+        phone: data.phone || "Not provided",
+        service: data.service,
+        location: data.location,
+        message: data.message,
+        page_url: window.location.href.split(/[?#]/)[0],
+        submitted_at: new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " (Atlanta time)"
+      };
+
+      setSending(true);
+      if (status) { status.textContent = ""; status.className = "form-status"; }
+
+      // 1) Notify the business. This one decides success or failure.
+      sendEmail(ENV.EMAILJS_BUSINESS_TEMPLATE_ID, params).then(function () {
+        var thanks = "Thanks. We received your request and will reply shortly.";
+        form.reset();
+        setStatus(thanks, true);
+
+        // 2) Confirm to the customer. A failure here must not look like a lost request.
+        window.setTimeout(function () {
+          sendEmail(ENV.EMAILJS_CUSTOMER_TEMPLATE_ID, params)
+            .then(function () { setStatus(thanks + " A confirmation is on its way to " + params.email + ".", true); })
+            .catch(function (err) { console.warn("Confirmation email failed:", err); })
+            .then(function () { setSending(false); });
+        }, SEND_GAP_MS);
+      }).catch(function (err) {
+        console.error("Quote email failed:", err);
+        setSending(false);
+        setStatus("Your request didn\u2019t send. Please try again, call " + COMPANY_PHONE + " or email " + COMPANY_EMAIL + ".", false);
+      });
     });
   });
 
