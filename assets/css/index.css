@@ -164,6 +164,10 @@ ul { padding: 0; list-style: none; }
 .project-collage--5 figure:nth-child(3) { --col: 5 / 9; --row: 4 / 7; }
 .project-collage--5 figure:nth-child(4) { --col: 1 / 7; --row: 7 / 10; }
 .project-collage--5 figure:nth-child(5) { --col: 7 / 13; --row: 7 / 10; }
+.project-collage--4 figure:nth-child(1) { --col: 1 / 5; --row: 1 / 7; }
+.project-collage--4 figure:nth-child(2) { --col: 5 / 13; --row: 1 / 4; }
+.project-collage--4 figure:nth-child(3) { --col: 5 / 9; --row: 4 / 7; }
+.project-collage--4 figure:nth-child(4) { --col: 9 / 13; --row: 4 / 7; }
 .swipe-hint { display: none; }
 
 /* Services */
